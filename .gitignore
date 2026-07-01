@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# SQL data files (download from FTP — see sql/README.md)
+sql/*.sql
+
+# OS and editor
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Test coverage
+coverage/
