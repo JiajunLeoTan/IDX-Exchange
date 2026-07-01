@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: idx-mysql-local
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: idxlocaldev
+      MYSQL_DATABASE: rets
+    volumes:
+      - idx_mysql_data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pidxlocaldev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  idx_mysql_data:
